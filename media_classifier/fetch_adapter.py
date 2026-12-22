@@ -9,7 +9,7 @@ from .classifier import classify_source
 
 
 def classify_article(article: Any, connection: sqlite3.Connection) -> dict[str, Any]:
-    """Return original article fields plus ``source_type``.
+    """Return original article fields plus the ``source_type`` result.
 
     Accepts mappings and dataclass-style article objects. Publisher name may be
     stored as either ``source_name`` or ``source``.

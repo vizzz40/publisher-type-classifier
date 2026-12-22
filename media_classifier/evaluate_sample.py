@@ -9,6 +9,7 @@ from .catalogue import create_tables, load_catalogue
 from .classifier import classify_source
 
 ROOT = Path(__file__).resolve().parents[1]
+SUPPORTED_TYPES = {"Legacy Media", "Digital Native", "Creator & Community"}
 
 
 def evaluate(sample_path: Path) -> Counter:
@@ -29,10 +30,12 @@ def main() -> None:
     sample = Path(sys.argv[1])
     counts = evaluate(sample)
     total = sum(counts.values())
-    categorized = total - counts.get("Unknown", 0)
+    categorized = sum(counts.get(source_type, 0) for source_type in SUPPORTED_TYPES)
+    publisher_names = total - categorized - counts.get("Unknown", 0)
     print(f"Articles: {total}")
-    print(f"Categorized: {categorized}")
-    print(f"Unknown: {counts.get('Unknown', 0)}")
+    print(f"Supported categories: {categorized}")
+    print(f"Publisher-name results: {publisher_names}")
+    print(f"Unknown (no publisher name): {counts.get('Unknown', 0)}")
     for category in sorted(counts):
         print(f"{category}: {counts[category]}")
 

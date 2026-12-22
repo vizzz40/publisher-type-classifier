@@ -45,8 +45,8 @@ def load_catalogue(connection: sqlite3.Connection, csv_path: str | Path) -> int:
 
     Website-like values in the aliases cell become domain keys. Other values
     become publisher-name aliases. Institutional/government rows are kept in
-    SQLite, but classify as Unknown because the project output uses three
-    publisher categories.
+    SQLite. If they do not have a supported publisher category, the classifier
+    returns the catalogue's canonical outlet name for them.
     """
     create_tables(connection)
     path = Path(csv_path)

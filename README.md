@@ -3,9 +3,9 @@ Source classification for UNFAKE. CT0671 Software Engineering, Ca’ Foscari.
 
 ## Publisher type classifier
 
-This offline prototype labels a source as `Legacy Media`, `Digital Native`, `Creator & Community`, or `Unknown`. It checks the article URL's normalized domain first, then tries the publisher name and aliases. Google News URLs use the publisher-name fallback.
+This offline prototype labels a source as `Legacy Media`, `Digital Native`, or `Creator & Community` when it matches a supported publisher category. It checks the article URL's normalized domain first, then tries the publisher name and aliases. Google News URLs use the publisher-name fallback. If no supported category matches, it returns the catalogue's canonical publisher name when known, otherwise the publisher name from the article. It returns `Unknown` only when no publisher name is available.
 
-`Institutional / Government` entries stay in the supplied catalogue, but the classifier returns `Unknown` for them. This keeps the output within the three publisher categories used by the project.
+`Institutional / Government` entries stay in the supplied catalogue. Since this is not one of the three supported publisher categories, the classifier returns the outlet's canonical name for these entries.
 
 ### Install
 
@@ -43,7 +43,7 @@ To reproduce the Sprint 2 coverage check, run:
 python -m media_classifier.evaluate_sample "/path/to/articles with urls.json"
 ```
 
-This reads the supplied JSON sample and reports category counts without saving the sample or creating a persistent database. With the 111-article sample used for this review, the current catalogue returns 98 categorized articles and 13 as `Unknown`.
+This reads the supplied JSON sample and reports category and publisher-name counts without saving the sample or creating a persistent database.
 
 ### Fetch adapter
 
