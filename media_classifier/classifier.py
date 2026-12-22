@@ -20,7 +20,7 @@ def classify_source(
     cache_ttl_seconds: int = DEFAULT_CACHE_TTL_SECONDS,
     now: Optional[float] = None,
 ) -> str:
-    """Look up a known domain, then a source-name alias, else return Unknown."""
+    """Return a supported category or the publisher name when unclassified."""
     create_tables(connection)
     timestamp = time.time() if now is None else now
     domain = normalize_domain(url)
@@ -43,18 +43,28 @@ def classify_source(
     match = None
     if domain:
         match = connection.execute(
-            "SELECT outlets.source_type FROM domains "
+            "SELECT outlets.source_type, outlets.name FROM domains "
             "JOIN outlets ON outlets.name = domains.outlet_name WHERE domains.domain = ?",
             (domain.casefold(),),
         ).fetchone()
     if match is None and name_key:
         match = connection.execute(
-            "SELECT outlets.source_type FROM aliases "
+            "SELECT outlets.source_type, outlets.name FROM aliases "
             "JOIN outlets ON outlets.name = aliases.outlet_name WHERE aliases.alias_key = ?",
             (name_key,),
         ).fetchone()
 
-    category = match[0] if match and match[0] in SUPPORTED_SOURCE_TYPES else UNKNOWN
+    if match and match[0] in SUPPORTED_SOURCE_TYPES:
+        category = match[0]
+    elif match:
+        # A known outlet without one of the supported publisher categories
+        # should still be identified by its canonical catalogue name.
+        category = match[1]
+    elif isinstance(source_name, str) and source_name.strip():
+        # Keep the feed's publisher label when the outlet is not in the catalogue.
+        category = source_name.strip()
+    else:
+        category = UNKNOWN
     if cache_ttl_seconds > 0:
         connection.execute(
             "INSERT OR REPLACE INTO classification_cache (cache_key, source_type, expires_at) "
