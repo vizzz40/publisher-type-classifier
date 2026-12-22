@@ -42,16 +42,16 @@ class ClassifierTests(unittest.TestCase):
     def test_domain_shaped_alias_matches_google_news_publisher_name(self):
         self.assertEqual(classify_source(self.connection, "https://news.google.com/rss/articles/x", "Bloomberg.com"), "Legacy Media")
 
-    def test_unknown_domain_returns_publisher_name(self):
+    def test_unlisted_domain_returns_publisher_name(self):
         self.assertEqual(classify_source(self.connection, "https://unlisted.example/story", "Mystery News"), "Mystery News")
 
-    def test_missing_url_and_name_return_unknown(self):
-        self.assertEqual(classify_source(self.connection, None, None), "Unknown")
+    def test_missing_url_and_name_return_none(self):
+        self.assertIsNone(classify_source(self.connection, None, None))
 
     def test_malformed_url_uses_a_known_alias(self):
         self.assertEqual(classify_source(self.connection, "http://", "Agenzia ANSA"), "Legacy Media")
 
-    def test_malformed_url_and_unknown_alias_return_publisher_name(self):
+    def test_malformed_url_and_unlisted_alias_return_publisher_name(self):
         self.assertEqual(classify_source(self.connection, "http://", "Not in catalogue"), "Not in catalogue")
 
     def test_institutional_source_returns_canonical_publisher_name(self):
