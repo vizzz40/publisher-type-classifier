@@ -31,12 +31,13 @@ def main() -> None:
     counts = evaluate(sample)
     total = sum(counts.values())
     categorized = sum(counts.get(source_type, 0) for source_type in SUPPORTED_TYPES)
-    publisher_names = total - categorized - counts.get("Unknown", 0)
+    no_name = counts.get(None, 0)
+    publisher_names = total - categorized - no_name
     print(f"Articles: {total}")
     print(f"Supported categories: {categorized}")
     print(f"Publisher-name results: {publisher_names}")
-    print(f"Unknown (no publisher name): {counts.get('Unknown', 0)}")
-    for category in sorted(counts):
+    print(f"No publisher name: {no_name}")
+    for category in sorted((value for value in counts if value is not None)):
         print(f"{category}: {counts[category]}")
 
 

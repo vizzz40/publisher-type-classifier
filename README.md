@@ -3,7 +3,7 @@ Source classification for UNFAKE. CT0671 Software Engineering, Ca’ Foscari.
 
 ## Publisher type classifier
 
-This offline prototype labels a source as `Legacy Media`, `Digital Native`, or `Creator & Community` when it matches a supported publisher category. It checks the article URL's normalized domain first, then tries the publisher name and aliases. Google News URLs use the publisher-name fallback. If no supported category matches, it returns the catalogue's canonical publisher name when known, otherwise the publisher name from the article. It returns `Unknown` only when no publisher name is available.
+This offline prototype labels a source as `Legacy Media`, `Digital Native`, or `Creator & Community` when it matches a supported publisher category. It checks the article URL's normalized domain first, then tries the publisher name and aliases. Google News URLs use the publisher-name fallback. If no supported category matches, it returns the catalogue's canonical publisher name when known, otherwise the publisher name from the article. If no publisher name is available, the result is `None`.
 
 `Institutional / Government` entries stay in the supplied catalogue. Since this is not one of the three supported publisher categories, the classifier returns the outlet's canonical name for these entries.
 
@@ -25,7 +25,7 @@ On Windows, activate with `.venv\Scripts\activate`.
 python -m media_classifier.demo
 ```
 
-The demo loads `Catalogue.csv` into `data/outlets.db` and prints examples for a known domain, a Google News publisher alias, YouTube's short domain, and an unknown outlet. `python CN2-CN3.py` runs the same demo.
+The demo loads `Catalogue.csv` into `data/outlets.db` and prints examples for a known domain, a Google News publisher alias, YouTube's short domain, and an unlisted outlet. `python CN2-CN3.py` runs the same demo.
 
 ### Run the automated tests
 

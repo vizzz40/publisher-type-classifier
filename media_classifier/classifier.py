@@ -8,7 +8,6 @@ from typing import Optional
 from .catalogue import SUPPORTED_SOURCE_TYPES, alias_key, create_tables
 from .domain import normalize_domain
 
-UNKNOWN = "Unknown"
 DEFAULT_CACHE_TTL_SECONDS = 3600
 
 
@@ -34,7 +33,7 @@ def classify_source(
             (cache_key, timestamp),
         ).fetchone()
         if cached:
-            return cached[0]
+            return cached[0] or None
         connection.execute(
             "DELETE FROM classification_cache WHERE cache_key = ? AND expires_at <= ?",
             (cache_key, timestamp),
@@ -64,12 +63,12 @@ def classify_source(
         # Keep the feed's publisher label when the outlet is not in the catalogue.
         category = source_name.strip()
     else:
-        category = UNKNOWN
+        category = None
     if cache_ttl_seconds > 0:
         connection.execute(
             "INSERT OR REPLACE INTO classification_cache (cache_key, source_type, expires_at) "
             "VALUES (?, ?, ?)",
-            (cache_key, category, timestamp + cache_ttl_seconds),
+            (cache_key, category or "", timestamp + cache_ttl_seconds),
         )
     connection.commit()
     return category

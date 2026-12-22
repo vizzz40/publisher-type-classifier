@@ -19,7 +19,7 @@ def main() -> None:
             ("https://www.ansa.it/news/story", "ANSA"),
             ("https://news.google.com/rss/articles/example", "BBC News"),
             ("https://youtu.be/example", "YouTube"),
-            ("https://unknown.example/story", "Mystery News"),
+            ("https://unlisted.example/story", "Mystery News"),
         )
         for url, name in examples:
             print(f"{name}: {classify_source(connection, url, name)}")
