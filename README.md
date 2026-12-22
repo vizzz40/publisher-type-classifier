@@ -48,3 +48,13 @@ This reads the supplied JSON sample and reports category and publisher-name coun
 ### Fetch adapter
 
 `media_classifier.fetch_adapter.classify_article(article, connection)` returns a copy of the article fields plus `source_type`. The UNFAKE fetch application is outside this repository, so its fetch code still needs to call this adapter at the agreed integration point. The adapter accepts mappings or dataclass-style objects and reads `url` plus either `source` or `source_name`.
+
+### Open the catalogue popup
+
+From the project folder, run:
+
+```bash
+python3 popup.py
+```
+
+The popup reads `Catalogue.csv` from the same folder and displays the publisher names and source categories.
